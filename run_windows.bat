@@ -5,7 +5,7 @@ echo ========================================
 echo.
 
 REM Verificar si Python está instalado
-python --version >nul 2>&1
+py --version >nul 2>&1
 if errorlevel 1 (
     echo ERROR: Python no está instalado o no está en el PATH
     echo Por favor instala Python 3.8+ desde https://python.org
@@ -18,7 +18,7 @@ echo [1/5] Verificando Python... OK
 REM Crear directorio del entorno virtual si no existe
 if not exist "venv" (
     echo [2/5] Creando entorno virtual...
-    python -m venv venv
+    py -m venv venv
     if errorlevel 1 (
         echo ERROR: No se pudo crear el entorno virtual
         pause
@@ -39,8 +39,8 @@ if errorlevel 1 (
 
 REM Instalar dependencias
 echo [4/5] Instalando dependencias...
-pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 if errorlevel 1 (
     echo ERROR: No se pudieron instalar las dependencias
     echo Verifica que requirements.txt existe y es válido
@@ -79,7 +79,7 @@ echo ========================================
 echo.
 
 REM Ejecutar la aplicación
-streamlit run streamlit_app.py --server.port 8501 --server.headless true
+python -m streamlit run streamlit_app.py --server.port 8501 --server.headless true
 
 REM Si llegamos aquí, la aplicación se cerró
 echo.
